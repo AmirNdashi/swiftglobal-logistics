@@ -3774,24 +3774,24 @@ html, body {
 
 /* ---------- DARK MODE ---------- */
 [data-theme="dark"] {
-  /* Colors */
-  --primary: #38bdf8;
-  --primary-light: #0ea5e9;
-  --accent: #fbbf24;
-  --accent-dark: #d97706;
-  --bg-light: #0f172a;
-  --bg-white: #1e293b;
-  --bg-dark: #020617;
-  --text-dark: #f8fafc;
-  --text-mid: #94a3b8;
-  --text-light: #64748b;
-  --border: #334155;
+  /* Colors - preserve brand identity */
+  --primary: #1a3a5c;
+  --primary-light: #244a70;
+  --accent: #e8a317;
+  --accent-dark: #c8891a;
+  --bg-light: #0d1520;
+  --bg-white: #141b2a;
+  --bg-dark: #0a0f18;
+  --text-dark: #f1f5f9;
+  --text-mid: #cbd5e1;
+  --text-light: #94a3b8;
+  --border: #2d3b4e;
 
   /* Shadows (deeper for dark surfaces) */
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
-  --shadow-accent: 0 4px 20px rgba(232, 163, 23, 0.2);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.6);
+  --shadow-accent: 0 4px 20px rgba(232, 163, 23, 0.3);
 }
 
 /* Smooth theme transitions */

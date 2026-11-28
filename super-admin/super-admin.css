@@ -1677,3 +1677,99 @@ textarea {
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- LIGHT MODE (for super-admin which is dark by default) ---------- */
+[data-theme="light"] {
+  --super-admin-primary: #0a2342;
+  --super-admin-accent: #e8a317;
+  --super-admin-gold: #ffd700;
+  --super-admin-purple: #6b21a8;
+  --super-admin-purple-light: #a855f7;
+  --super-admin-success: #059669;
+  --super-admin-danger: #dc2626;
+  --super-admin-warning: #d97706;
+  --super-admin-info: #0284c7;
+  --super-admin-bg: #f0f2f5;
+  --super-admin-card-bg: #ffffff;
+  --super-admin-border: #e2e8f0;
+  --super-admin-text: #1a1a2e;
+  --super-admin-text-mid: #4a5568;
+  --super-admin-text-light: #a0aec0;
+}
+
+[data-theme="light"] body {
+  background: var(--super-admin-bg);
+  color: var(--super-admin-text);
+}
+
+[data-theme="light"] .super-admin-sidebar {
+  background: var(--super-admin-primary);
+  border-right-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="light"] .super-admin-topbar {
+  background: var(--super-admin-card-bg);
+  border-bottom-color: var(--super-admin-border);
+}
+
+[data-theme="light"] .super-admin-stat-card,
+[data-theme="light"] .super-admin-card,
+[data-theme="light"] .super-admin-message-row,
+[data-theme="light"] .super-admin-modal,
+[data-theme="light"] .super-admin-lead-summary-item {
+  background: var(--super-admin-card-bg);
+  border-color: var(--super-admin-border);
+}
+
+[data-theme="light"] .super-admin-toolbar {
+  background: rgba(255, 255, 255, 0.8);
+  border-color: var(--super-admin-border);
+}
+
+[data-theme="light"] .super-admin-search-wrap input,
+[data-theme="light"] .super-admin-select {
+  background: var(--super-admin-card-bg);
+  border-color: var(--super-admin-border);
+  color: var(--super-admin-text);
+}
+
+[data-theme="light"] .super-admin-form-group input {
+  background: var(--super-admin-card-bg);
+  border-color: var(--super-admin-border);
+  color: var(--super-admin-text);
+}
+
+[data-theme="light"] .super-admin-modal-body,
+[data-theme="light"] .super-admin-modal-header,
+[data-theme="light"] .super-admin-modal-footer {
+  background: var(--super-admin-card-bg);
+  border-color: var(--super-admin-border);
+}
+
+[data-theme="light"] .super-admin-modal-message-box {
+  background: var(--super-admin-bg);
+  border-color: var(--super-admin-border);
+  color: var(--super-admin-text);
+}
+
+/* Theme toggle button */
+.super-admin-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--super-admin-border);
+  border-radius: var(--radius-sm);
+  background: var(--super-admin-card-bg);
+  color: var(--super-admin-text-mid);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.super-admin-theme-toggle:hover {
+  background: var(--super-admin-accent);
+  color: var(--super-admin-primary);
+  border-color: var(--super-admin-accent);
+}

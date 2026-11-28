@@ -2482,3 +2482,128 @@ textarea {
 @media (max-width: 480px) {
   .sync-indicator { display: none; }
 }
+
+/* ---------- DARK MODE ---------- */
+[data-theme="dark"] {
+  --admin-primary: #1a3a5c;
+  --admin-accent: #e8a317;
+  --admin-success: #38a169;
+  --admin-danger: #e53e3e;
+  --admin-warning: #d69e2e;
+  --admin-purple: #805ad5;
+  --admin-blue: #3182ce;
+  --admin-bg: #0d1520;
+  --admin-white: #141b2a;
+  --admin-border: #2d3b4e;
+  --admin-text: #f1f5f9;
+  --admin-text-mid: #cbd5e1;
+  --admin-text-light: #94a3b8;
+}
+
+[data-theme="dark"] body {
+  background: var(--admin-bg);
+  color: var(--admin-text);
+}
+
+[data-theme="dark"] .admin-sidebar {
+  background: #0a0f18;
+  border-right-color: var(--admin-border);
+}
+
+[data-theme="dark"] .admin-topbar {
+  background: var(--admin-white);
+  border-bottom-color: var(--admin-border);
+}
+
+[data-theme="dark"] .admin-card,
+[data-theme="dark"] .stat-card,
+[data-theme="dark"] .message-row,
+[data-theme="dark"] .admin-modal,
+[data-theme="dark"] .login-card {
+  background: var(--admin-white);
+  border-color: var(--admin-border);
+}
+
+[data-theme="dark"] .admin-card-header,
+[data-theme="dark"] .admin-modal-header,
+[data-theme="dark"] .admin-modal-footer {
+  background: rgba(13, 21, 32, 0.5);
+  border-bottom-color: var(--admin-border);
+  border-top-color: var(--admin-border);
+}
+
+[data-theme="dark"] .admin-form-group input,
+[data-theme="dark"] .admin-search-wrap input,
+[data-theme="dark"] .admin-select,
+[data-theme="dark"] .chat-convo-input {
+  background: var(--admin-bg);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+[data-theme="dark"] .admin-form-group input:focus,
+[data-theme="dark"] .admin-search-wrap input:focus,
+[data-theme="dark"] .admin-select:focus,
+[data-theme="dark"] .chat-convo-input:focus {
+  background: var(--admin-white);
+}
+
+[data-theme="dark"] .chat-convo-messages {
+  background: var(--admin-bg);
+}
+
+[data-theme="dark"] .admin-chat-bubble {
+  background: var(--admin-white);
+  border-color: var(--admin-border);
+  color: var(--admin-text);
+}
+
+[data-theme="dark"] .admin-chat-msg.admin-sent .admin-chat-bubble {
+  background: var(--admin-primary);
+  color: #fff;
+  border-color: var(--admin-primary);
+}
+
+[data-theme="dark"] .chat-sessions-list,
+[data-theme="dark"] .chat-convo-panel {
+  background: var(--admin-white);
+  border-color: var(--admin-border);
+}
+
+[data-theme="dark"] .chat-convo-header {
+  background: rgba(13, 21, 32, 0.5);
+  border-bottom-color: var(--admin-border);
+}
+
+[data-theme="dark"] .chat-convo-reply {
+  background: var(--admin-white);
+  border-top-color: var(--admin-border);
+}
+
+[data-theme="dark"] .modal-message-box,
+[data-theme="dark"] .super-admin-modal-message-box {
+  background: var(--admin-bg);
+  border-color: var(--admin-border);
+}
+
+/* Dark mode toggle button */
+.admin-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--admin-border);
+  border-radius: var(--radius-sm);
+  background: var(--admin-white);
+  color: var(--admin-text-mid);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+}
+
+.admin-theme-toggle:hover {
+  background: var(--admin-accent);
+  color: var(--admin-primary);
+  border-color: var(--admin-accent);
+}

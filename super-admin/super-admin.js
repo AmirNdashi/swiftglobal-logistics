@@ -87,6 +87,7 @@ function initSuperAdmin() {
   initNotificationSound();
   attachSidebarEvents();
   attachModalEvents();
+  initDarkMode();
 
   /* Real-time listeners */
   unsubMessages = listenSuperAdminMessages(msgs => {
@@ -846,3 +847,41 @@ window.clearAllSessions = () => {
    ============================================ */
 // Import the shipments functionality from the regular admin
 // This would be added to integrate with existing shipment management
+
+/* ============================================
+   DARK MODE
+  ============================================ */
+function initDarkMode() {
+  const THEME_KEY = "super-admin-theme";
+  const htmlEl = document.documentElement;
+  const savedTheme = localStorage.getItem(THEME_KEY);
+
+  const applyTheme = (theme) => {
+    if (theme === "light") {
+      htmlEl.setAttribute("data-theme", "light");
+    } else {
+      htmlEl.removeAttribute("data-theme");
+    }
+    localStorage.setItem(THEME_KEY, theme);
+    updateToggleIcon(theme);
+  };
+
+  const updateToggleIcon = (theme) => {
+    const btn = document.getElementById("superAdminThemeToggle");
+    if (!btn) return;
+    btn.innerHTML = theme === "light"
+      ? '<i class="fa fa-moon"></i>'
+      : '<i class="fa fa-sun"></i>';
+    btn.setAttribute("aria-label", theme === "light" ? "Switch to dark mode" : "Switch to light mode");
+  };
+
+  const toggleBtn = document.getElementById("superAdminThemeToggle");
+  if (toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const isLight = htmlEl.getAttribute("data-theme") === "light";
+      applyTheme(isLight ? "dark" : "light");
+    });
+  }
+
+  applyTheme(savedTheme || "dark");
+}
