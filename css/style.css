@@ -3772,9 +3772,81 @@ html, body {
   }
 }
 
+/* ---------- DARK MODE ---------- */
+[data-theme="dark"] {
+  /* Colors */
+  --primary: #38bdf8;
+  --primary-light: #0ea5e9;
+  --accent: #fbbf24;
+  --accent-dark: #d97706;
+  --bg-light: #0f172a;
+  --bg-white: #1e293b;
+  --bg-dark: #020617;
+  --text-dark: #f8fafc;
+  --text-mid: #94a3b8;
+  --text-light: #64748b;
+  --border: #334155;
+
+  /* Shadows (deeper for dark surfaces) */
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --shadow-accent: 0 4px 20px rgba(232, 163, 23, 0.2);
+}
+
+/* Smooth theme transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+/* Dark mode toggle button */
+.theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-white);
+  color: var(--text-dark);
+  cursor: pointer;
+  font-size: 1.15rem;
+  margin-left: 10px;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(15deg);
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.theme-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Force dark footer/card adjustments under dark theme */
+[data-theme="dark"] .footer {
+  background: var(--bg-dark) !important;
+  color: var(--text-mid);
+}
+
+[data-theme="dark"] .footer a {
+  color: var(--text-light);
+}
+
+[data-theme="dark"] .nav-logo span,
+[data-theme="dark"] .logo-text span {
+  color: var(--accent);
+}
+
 /* Small phones */
 @media (max-width: 380px) {
   .hero-content h1 { font-size: 1.5rem !important; }
   .stat-number { font-size: 1.8rem !important; }
   .btn { padding: 11px 18px !important; font-size: 0.85rem !important; }
 }
+

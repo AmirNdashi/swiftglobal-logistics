@@ -236,4 +236,47 @@ document.addEventListener("DOMContentLoaded", () => {
       link.classList.add("active");
     }
   });
+
+  /* ---------- 12. DARK MODE TOGGLE ---------- */
+  const THEME_KEY = "sg-theme";
+  const htmlEl = document.documentElement;
+  const savedTheme = localStorage.getItem(THEME_KEY);
+
+  const applyTheme = (theme) => {
+    if (theme === "dark") {
+      htmlEl.setAttribute("data-theme", "dark");
+    } else {
+      htmlEl.removeAttribute("data-theme");
+    }
+    localStorage.setItem(THEME_KEY, theme);
+    updateToggleIcon(theme);
+  };
+
+  const updateToggleIcon = (theme) => {
+    const btn = document.querySelector(".theme-toggle");
+    if (!btn) return;
+    btn.innerHTML = theme === "dark"
+      ? '<i class="fa fa-sun"></i>'
+      : '<i class="fa fa-moon"></i>';
+    btn.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+    btn.setAttribute("aria-pressed", theme === "dark");
+  };
+
+  const injectToggle = () => {
+    const navRight = document.querySelector(".nav-right");
+    if (!navRight || document.querySelector(".theme-toggle")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "theme-toggle";
+    btn.innerHTML = '<i class="fa fa-moon"></i>';
+    btn.setAttribute("aria-label", "Switch to dark mode");
+    navRight.appendChild(btn);
+    btn.addEventListener("click", () => {
+      const isDark = htmlEl.getAttribute("data-theme") === "dark";
+      applyTheme(isDark ? "light" : "dark");
+    });
+  };
+
+  applyTheme(savedTheme || "light");
+  injectToggle();
 });
