@@ -71,6 +71,7 @@
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/animations.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/monetization.css" />
   </head>
   <body>
     <div class="preloader" id="preloader">
@@ -164,6 +165,7 @@
           </li>
           <li><a href="tracking.html">Track Parcel</a></li>
           <li><a href="news.html">News</a></li>
+          <li><a href="premium-services.html" style="color: var(--accent);">Premium Services</a></li>
           <li><a href="contact.html" class="active">Contact</a></li>
         </ul>
         <div class="nav-right">
@@ -405,6 +407,37 @@
               </div>
               
               <div class="form-group">
+                <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                  <input
+                    type="checkbox"
+                    id="insuranceInterest"
+                    name="insuranceInterest"
+                    style="width: auto;"
+                    onchange="toggleInsuranceQuote(this)"
+                  />
+                  <span>
+                    <strong>I'm interested in cargo insurance</strong> — Get competitive insurance quotes to protect your shipment
+                  </span>
+                </label>
+              </div>
+              
+              <!-- Insurance Quote Section (Hidden by default) -->
+              <div id="insuranceQuoteSection" class="form-group" style="display: none; background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%); padding: 16px; border-radius: 8px; border: 1px solid rgba(102, 126, 234, 0.3);">
+                <div class="insurance-quote-mini">
+                  <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 12px; color: #667eea;">
+                    <i class="fa fa-shield-halved"></i>
+                    <strong>Protect Your Cargo</strong>
+                  </div>
+                  <p style="font-size: 0.9rem; color: var(--text-mid); margin-bottom: 12px;">
+                    Get competitive cargo insurance quotes from trusted providers. Comprehensive coverage for your valuable shipments.
+                  </p>
+                  <button type="button" class="btn btn-primary btn-sm" onclick="showInsuranceOptions()" style="width: 100%;">
+                    <i class="fa fa-arrow-right"></i> Compare Insurance Quotes
+                  </button>
+                </div>
+              </div>
+              
+              <div class="form-group">
                 <label for="subject">Subject *</label>
                 <input
                   type="text"
@@ -524,6 +557,23 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================
+       AFFILIATE BANNER - INSURANCE
+       ============================================ -->
+    <section class="section">
+      <div class="container">
+        <div class="affiliate-banner" onclick="window.open('https://freightguard.example.com?ref=swiftglobal', '_blank')" data-aos="fade-up">
+          <div class="affiliate-banner-content">
+            <h4><i class="fa fa-shield-halved"></i> Protect Your Shipments</h4>
+            <p>Get comprehensive cargo insurance with competitive rates. Full coverage for peace of mind.</p>
+          </div>
+          <button class="btn btn-primary">
+            Get Insurance Quote <i class="fa fa-arrow-right"></i>
+          </button>
         </div>
       </div>
     </section>
@@ -735,6 +785,7 @@
       NOTE: If your file is called form.js, change this to form.js.
     -->
     <script src="js/form.js" defer></script>
+    <script src="js/monetization.js"></script>
  
     <!-- chatbot.js — plain defer script, uses window.__sgChat -->
     <script src="js/chatbot.js" defer></script>

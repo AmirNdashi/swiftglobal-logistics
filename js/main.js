@@ -1,5 +1,5 @@
 /* ============================================
-   SWIFTTGLOBAL LOGISTICS — MAIN JS
+   SWIFTGLOBAL LOGISTICS — MAIN JS
    ============================================ */
 
 document.addEventListener("DOMContentLoaded", () => {

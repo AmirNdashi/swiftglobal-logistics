@@ -41,6 +41,10 @@
           <i class="fa fa-fire"></i> Lead Tracking
           <span class="super-admin-sidebar-badge-count" id="hotLeadsBadge"></span>
         </a>
+        <a href="#" class="super-admin-sidebar-link" data-section="lead-sales">
+          <i class="fa fa-dollar-sign"></i> Lead Sales
+          <span class="super-admin-sidebar-badge-count" id="leadSalesBadge"></span>
+        </a>
         <a href="#" class="super-admin-sidebar-link" data-section="quotes">
           <i class="fa fa-file-invoice-dollar"></i> Quote Requests
           <span class="super-admin-sidebar-badge-count" id="quoteBadge"></span>
@@ -281,6 +285,81 @@
         </div>
         
         <div id="leadsList"></div>
+      </section>
+
+      <!-- ============ LEAD SALES SECTION ============ -->
+      <section class="super-admin-section" id="section-lead-sales">
+        <div class="super-admin-section-header">
+          <h2>Lead Sales</h2>
+          <p>Sell high-quality leads to partners and generate additional revenue.</p>
+        </div>
+        
+        <!-- Sales Overview -->
+        <div class="super-admin-sales-overview">
+          <div class="super-admin-sales-metric">
+            <div class="super-admin-sales-icon"><i class="fa fa-fire"></i></div>
+            <div class="super-admin-sales-info">
+              <div class="super-admin-sales-value" id="availableHotLeads">0</div>
+              <div class="super-admin-sales-label">Available Hot Leads</div>
+            </div>
+            <div class="super-admin-sales-price">$150 each</div>
+          </div>
+          <div class="super-admin-sales-metric">
+            <div class="super-admin-sales-icon"><i class="fa fa-temperature-half"></i></div>
+            <div class="super-admin-sales-info">
+              <div class="super-admin-sales-value" id="availableWarmLeads">0</div>
+              <div class="super-admin-sales-label">Available Warm Leads</div>
+            </div>
+            <div class="super-admin-sales-price">$75 each</div>
+          </div>
+          <div class="super-admin-sales-metric">
+            <div class="super-admin-sales-icon"><i class="fa fa-chart-line"></i></div>
+            <div class="super-admin-sales-info">
+              <div class="super-admin-sales-value" id="totalSalesRevenue">$0</div>
+              <div class="super-admin-sales-label">Total Sales Revenue</div>
+            </div>
+            <div class="super-admin-sales-trend">Lifetime</div>
+          </div>
+          <div class="super-admin-sales-metric">
+            <div class="super-admin-sales-icon"><i class="fa fa-handshake"></i></div>
+            <div class="super-admin-sales-info">
+              <div class="super-admin-sales-value" id="leadsSold">0</div>
+              <div class="super-admin-sales-label">Leads Sold</div>
+            </div>
+            <div class="super-admin-sales-trend">This Month</div>
+          </div>
+        </div>
+
+        <div class="super-admin-toolbar">
+          <div class="super-admin-search-wrap">
+            <i class="fa fa-search"></i>
+            <input type="text" id="leadSalesSearch" placeholder="Search leads..." oninput="filterLeadSales()" />
+          </div>
+          <div class="super-admin-toolbar-actions">
+            <select id="leadSalesQualityFilter" onchange="filterLeadSales()" class="super-admin-select">
+              <option value="all">All Qualities</option>
+              <option value="hot">🔥 Hot (60+ points) - $150</option>
+              <option value="warm">🌡️ Warm (40-59 points) - $75</option>
+              <option value="available">Available for Sale</option>
+              <option value="sold">Already Sold</option>
+            </select>
+            <select id="leadSalesIndustryFilter" onchange="filterLeadSales()" class="super-admin-select">
+              <option value="all">All Industries</option>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="retail">Retail/E-commerce</option>
+              <option value="technology">Technology</option>
+              <option value="automotive">Automotive</option>
+            </select>
+            <button class="super-admin-btn super-admin-btn-primary super-admin-btn-sm" onclick="createLeadPackage()">
+              <i class="fa fa-box"></i> Create Package
+            </button>
+            <button class="super-admin-btn super-admin-btn-primary super-admin-btn-sm" onclick="exportLeadSalesReport()">
+              <i class="fa fa-download"></i> Sales Report
+            </button>
+          </div>
+        </div>
+        
+        <div id="leadSalesList"></div>
       </section>
 
       <!-- ============ QUOTES SECTION ============ -->

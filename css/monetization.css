@@ -1,0 +1,818 @@
+/* ============================================
+   SWIFTGLOBAL LOGISTICS — MONETIZATION CSS
+   ============================================ */
+
+/* ---------- ADSENSE AD PLACEMENTS ---------- */
+.ad-container {
+  width: 100%;
+  margin: 20px auto;
+  text-align: center;
+  background: #f8f9fa;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 10px;
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ad-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 90px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+}
+
+.ad-placeholder i {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+/* Header Ad */
+.adsense-header {
+  max-width: 728px;
+  margin: 10px auto;
+}
+
+/* Sidebar Ad */
+.adsense-sidebar {
+  width: 300px;
+  margin: 20px auto;
+}
+
+/* Content Ad */
+.adsense-content {
+  max-width: 728px;
+  margin: 30px auto;
+}
+
+/* Footer Ad */
+.adsense-footer {
+  max-width: 728px;
+  margin: 20px auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .adsense-sidebar {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .ad-container {
+    margin: 10px auto;
+  }
+}
+
+/* ---------- INSURANCE QUOTE MODAL ---------- */
+.insurance-quote-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.insurance-quote-modal-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 600px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.modal-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #f8f9fa;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  background: #e9ecef;
+  color: var(--text);
+}
+
+.insurance-quote-container {
+  padding: 24px;
+}
+
+.insurance-quote-container h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.5rem;
+  color: var(--text);
+}
+
+.insurance-subtitle {
+  color: var(--text-mid);
+  margin-bottom: 20px;
+  font-size: 0.95rem;
+}
+
+.shipment-summary {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.summary-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.summary-item:last-child {
+  border-bottom: none;
+}
+
+.summary-item .label {
+  font-weight: 500;
+  color: var(--text-mid);
+}
+
+.summary-item .value {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.insurance-providers {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.insurance-provider-card {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 20px;
+  transition: all 0.3s ease;
+}
+
+.insurance-provider-card:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(232, 163, 23, 0.1);
+}
+
+.provider-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.provider-header h4 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--text);
+}
+
+.commission-badge {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.provider-description {
+  color: var(--text-mid);
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+  line-height: 1.6;
+}
+
+.insurance-provider-card .btn {
+  width: 100%;
+}
+
+/* ---------- PAYMENT MODAL ---------- */
+.payment-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.payment-modal-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 500px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.payment-container {
+  padding: 24px;
+}
+
+.order-summary {
+  background: #f8f9fa;
+  border-radius: 8px;
+  padding: 16px;
+  margin-bottom: 24px;
+}
+
+.order-summary h4 {
+  margin: 0 0 12px 0;
+  font-size: 1rem;
+  color: var(--text);
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.summary-row:last-child {
+  border-bottom: none;
+}
+
+.summary-row .label {
+  color: var(--text-mid);
+}
+
+.summary-row .price {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.summary-row.total {
+  border-top: 2px solid #e9ecef;
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+.summary-row.total .price {
+  font-size: 1.2rem;
+  color: var(--accent);
+}
+
+.payment-container .form-group {
+  margin-bottom: 16px;
+}
+
+.payment-container .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.payment-container .form-group input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #e9ecef;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+}
+
+.payment-container .form-group input:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.payment-security {
+  text-align: center;
+  margin-top: 16px;
+  color: var(--text-mid);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.payment-security i {
+  color: var(--accent);
+}
+
+/* ---------- PREMIUM SERVICES MODAL ---------- */
+.premium-services-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  padding: 20px;
+}
+
+.premium-services-modal-content {
+  background: white;
+  border-radius: 12px;
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+}
+
+.premium-services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 24px;
+}
+
+.premium-service-card {
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  padding: 24px;
+  text-align: center;
+  transition: all 0.3s ease;
+}
+
+.premium-service-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(232, 163, 23, 0.15);
+}
+
+.service-header {
+  margin-bottom: 20px;
+}
+
+.service-header h4 {
+  margin: 0 0 8px 0;
+  font-size: 1.2rem;
+  color: var(--text);
+}
+
+.service-price {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.service-price span {
+  font-size: 0.9rem;
+  color: var(--text-mid);
+  font-weight: 400;
+}
+
+.service-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 20px 0;
+  text-align: left;
+}
+
+.service-features li {
+  padding: 8px 0;
+  color: var(--text-mid);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.service-features li i {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+.premium-service-card .btn {
+  width: 100%;
+}
+
+/* ---------- PREMIUM QUOTE INFO ---------- */
+.premium-quote-info {
+  margin-top: 12px;
+  background: linear-gradient(135deg, rgba(232, 163, 23, 0.1) 0%, rgba(232, 163, 23, 0.05) 100%);
+  border: 1px solid rgba(232, 163, 23, 0.3);
+  border-radius: 8px;
+  padding: 16px;
+}
+
+.premium-info-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.premium-info-features {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.premium-info-features li {
+  padding: 6px 0;
+  color: var(--text-mid);
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.premium-info-features li i {
+  color: var(--accent);
+  font-size: 0.8rem;
+}
+
+/* ---------- AFFILIATE BANNERS ---------- */
+.affiliate-banner {
+  width: 100%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  margin: 20px 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.affiliate-banner:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.affiliate-banner-content {
+  flex: 1;
+  text-align: left;
+}
+
+.affiliate-banner h4 {
+  margin: 0 0 4px 0;
+  font-size: 1.1rem;
+}
+
+.affiliate-banner p {
+  margin: 0;
+  font-size: 0.9rem;
+  opacity: 0.9;
+}
+
+.affiliate-banner .btn {
+  background: white;
+  color: #667eea;
+  border: none;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 768px) {
+  .insurance-quote-modal-content,
+  .premium-services-modal-content {
+    margin: 10px;
+    max-height: calc(100vh - 20px);
+  }
+  
+  .premium-services-grid {
+    grid-template-columns: 1fr;
+    padding: 16px;
+  }
+  
+  .affiliate-banner {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .affiliate-banner-content {
+    text-align: center;
+  }
+  
+  .affiliate-banner .btn {
+    width: 100%;
+  }
+}
+
+/* ---------- PREMIUM SERVICES PAGE STYLES ---------- */
+.premium-services-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin: 40px 0;
+}
+
+.premium-card {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 12px;
+  padding: 32px;
+  text-align: center;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.premium-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  border-color: var(--accent);
+}
+
+.premium-card-popular {
+  border: 2px solid var(--accent);
+  box-shadow: 0 4px 16px rgba(232, 163, 23, 0.15);
+}
+
+.popular-badge {
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--accent), #ffd700);
+  color: #0a0a0f;
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.premium-card-header {
+  margin-bottom: 24px;
+}
+
+.premium-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(232, 163, 23, 0.1), rgba(232, 163, 23, 0.05));
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin: 0 auto 16px;
+}
+
+.premium-card h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.4rem;
+  color: var(--text);
+}
+
+.premium-price {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin: 8px 0;
+}
+
+.premium-price span {
+  font-size: 1rem;
+  color: var(--text-mid);
+  font-weight: 400;
+}
+
+.premium-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 24px 0;
+  text-align: left;
+}
+
+.premium-features li {
+  padding: 10px 0;
+  color: var(--text-mid);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid #f8f9fa;
+}
+
+.premium-features li:last-child {
+  border-bottom: none;
+}
+
+.premium-features li i {
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+
+.premium-btn {
+  width: 100%;
+  padding: 14px 24px;
+  font-size: 1rem;
+}
+
+.enterprise-section {
+  background: linear-gradient(135deg, var(--primary) 0%, #1a1a2e 100%);
+  color: white;
+  padding: 48px;
+  border-radius: 12px;
+  margin: 40px 0;
+  text-align: center;
+}
+
+.enterprise-content h3 {
+  font-size: 1.8rem;
+  margin-bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.enterprise-content p {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  margin-bottom: 24px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.enterprise-features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 32px;
+}
+
+.enterprise-features span {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.enterprise-features span i {
+  color: var(--accent);
+}
+
+.cta-section {
+  background: linear-gradient(135deg, rgba(232, 163, 23, 0.1) 0%, rgba(232, 163, 23, 0.05) 100%);
+  padding: 80px 0;
+  text-align: center;
+}
+
+.cta-content h2 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+  color: var(--text);
+}
+
+.cta-content p {
+  font-size: 1.2rem;
+  color: var(--text-mid);
+  margin-bottom: 32px;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* FAQ Styles */
+.faq-container {
+  max-width: 800px;
+  margin: 40px auto;
+}
+
+.faq-item {
+  background: white;
+  border: 1px solid #e9ecef;
+  border-radius: 8px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  padding: 20px 24px;
+  background: none;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+}
+
+.faq-question i {
+  color: var(--accent);
+  transition: transform 0.3s ease;
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+}
+
+.faq-answer.active {
+  max-height: 200px;
+}
+
+.faq-answer p {
+  padding: 0 24px 24px;
+  color: var(--text-mid);
+  line-height: 1.6;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .premium-services-pricing-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .premium-card {
+    padding: 24px;
+  }
+  
+  .enterprise-section {
+    padding: 32px 24px;
+  }
+  
+  .enterprise-content h3 {
+    font-size: 1.4rem;
+    flex-direction: column;
+  }
+  
+  .cta-section {
+    padding: 48px 0;
+  }
+  
+  .cta-content h2 {
+    font-size: 1.8rem;
+  }
+  
+  .cta-buttons {
+    flex-direction: column;
+  }
+  
+  .cta-buttons .btn {
+    width: 100%;
+  }
+}
