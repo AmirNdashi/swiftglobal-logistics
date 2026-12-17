@@ -30,15 +30,23 @@ async function sendShipmentNotification(shipment) {
   const packageCount = shipment.package?.count || 1;
 
   try {
-    // Load EmailJS dynamically
-    const emailjs = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/emailjs.min.js");
+    // Load EmailJS UMD build (same file used by the contact form)
+    if (typeof window.emailjs === "undefined") {
+      await new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = "https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js";
+        s.onload = resolve;
+        s.onerror = () => reject(new Error("Failed to load EmailJS"));
+        document.head.appendChild(s);
+      });
+    }
 
     // Initialize EmailJS for shipment notifications (separate from contact form)
     const SERVICE_ID = "service_jy8o7hr";
     const TEMPLATE_ID = "template_iu6q96p";
     const PUBLIC_KEY = "BPnx4RjEPcyD1BJbM";
 
-    emailjs.default.init(PUBLIC_KEY);
+    window.emailjs.init(PUBLIC_KEY);
 
     const templateParams = {
       to_email: receiverEmail,
@@ -55,7 +63,7 @@ async function sendShipmentNotification(shipment) {
       tracking_url: `https://www.swiftglobalogistics.com/tracking.html?number=${trackingNumber}`,
     };
 
-    await emailjs.default.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+    await window.emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams);
     console.log(`[SwiftGlobal] Shipment notification sent to ${receiverEmail}`);
   } catch (err) {
     console.error("[SwiftGlobal] Failed to send shipment notification:", err);
