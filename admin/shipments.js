@@ -178,6 +178,7 @@ async function openCreateShipment() {
   document.getElementById("pkgCount").value       = "1";
   document.getElementById("pkgType").value        = "";
   document.getElementById("serviceType").value    = "";
+  document.getElementById("senderEmail").value    = "info@swiftglobalogistics.com";
   document.getElementById("shipmentStatus").value = "pending";
 
   const now = new Date();
