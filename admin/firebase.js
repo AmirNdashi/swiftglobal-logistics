@@ -243,6 +243,12 @@ function listenReplies(sessionId, afterMs, cb) {
 /* ── EXPORTS ────────────────────────────── */
 export {
   auth, db,
+  getFirestore, collection, doc,
+  addDoc, setDoc, updateDoc, deleteDoc,
+  getDoc, getDocs, onSnapshot,
+  query, orderBy, where,
+  serverTimestamp, increment, arrayUnion,
+  signInWithEmailAndPassword, signOut, onAuthStateChanged,
   adminLogin, adminLogout, onAuthReady, currentUser,
   addMessage, setMessageRead, deleteMessage, deleteMessagesBatch,
   listenMessages, listenDeletedCount,
@@ -252,5 +258,4 @@ export {
   saveSession, updateSession, appendSessionMessage,
   deleteSession, clearAllSessions, listenSessions, listenSession,
   addReply, listenReplies,
-  serverTimestamp,
 };

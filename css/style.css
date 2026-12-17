@@ -3794,8 +3794,10 @@ html, body {
   --shadow-accent: 0 4px 20px rgba(232, 163, 23, 0.3);
 }
 
-/* Smooth theme transitions */
-* {
+/* Smooth theme transitions - only for interactive elements */
+body, .navbar, .btn, .card, .theme-toggle,
+[data-theme="dark"] body, [data-theme="dark"] .navbar,
+[data-theme="dark"] .btn, [data-theme="dark"] .card {
   transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease,
     box-shadow 0.3s ease;
 }

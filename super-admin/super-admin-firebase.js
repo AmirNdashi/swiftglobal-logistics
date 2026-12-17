@@ -1,33 +1,17 @@
 /* ============================================
    SWIFTGLOBAL LOGISTICS — SUPER ADMIN FIREBASE
-   ============================================ */
+  ============================================ */
 
-import { initializeApp }
-  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+// Import Firebase config and instances from admin/firebase.js to avoid duplication
 import {
-  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
-import {
+  auth, db,
   getFirestore, collection, doc,
   addDoc, setDoc, updateDoc, deleteDoc,
   getDoc, getDocs, onSnapshot,
   query, orderBy, where,
   serverTimestamp, increment, arrayUnion,
-} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
-
-/* ---------- CONFIG ---------- */
-const firebaseConfig = {
-  apiKey:            "AIzaSyA7qrtIBTrW5jroSYk9_lrRJPtrGNyluzg",
-  authDomain:        "swiftglobal-logistics.firebaseapp.com",
-  projectId:         "swiftglobal-logistics",
-  storageBucket:     "swiftglobal-logistics.firebasestorage.app",
-  messagingSenderId: "718647705041",
-  appId:             "1:718647705041:web:5b4976a5944ab48515b4f0",
-};
-
-const app  = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db   = getFirestore(app);
+  signInWithEmailAndPassword, signOut, onAuthStateChanged,
+} from "../admin/firebase.js";
 
 /* ---------- SUPER ADMIN EMAILS (RESTRICTED ACCESS) ---------- */
 const SUPER_ADMIN_EMAILS = [

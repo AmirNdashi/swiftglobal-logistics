@@ -11,46 +11,46 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- 2. SCROLL PROGRESS BAR ---------- */
+  /* ---------- 2. SCROLL HANDLING (Combined for performance) ---------- */
   const progressBar = document.querySelector(".scroll-progress");
-  if (progressBar) {
-    window.addEventListener("scroll", () => {
-      const scrollTop = window.scrollY;
-      const docHeight =
-        document.documentElement.scrollHeight - window.innerHeight;
-      const scrollPct = (scrollTop / docHeight) * 100;
-      progressBar.style.width = scrollPct + "%";
-    });
-  }
-
-  /* ---------- 3. STICKY NAVBAR ---------- */
   const navbar = document.querySelector(".navbar");
-  if (navbar) {
-    let lastScrollY = window.scrollY;
-    let ticking = false;
+  const backToTop = document.querySelector(".back-to-top");
+  let lastScrollY = window.scrollY;
+  let ticking = false;
 
-    window.addEventListener("scroll", () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          const currentScrollY = window.scrollY;
+  window.addEventListener("scroll", () => {
+    if (!ticking) {
+      window.requestAnimationFrame(() => {
+        const currentScrollY = window.scrollY;
+        const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+        const scrollPct = (currentScrollY / docHeight) * 100;
 
-          // Add/remove scrolled class based on scroll position
+        // Progress bar
+        if (progressBar) {
+          progressBar.style.width = scrollPct + "%";
+        }
+
+        // Navbar
+        if (navbar) {
           navbar.classList.toggle("scrolled", currentScrollY > 50);
-
-          // Hide navbar when scrolling down, show when scrolling up
           if (currentScrollY > lastScrollY && currentScrollY > 100) {
             navbar.classList.add("hidden");
           } else {
             navbar.classList.remove("hidden");
           }
+        }
 
-          lastScrollY = currentScrollY;
-          ticking = false;
-        });
-        ticking = true;
-      }
-    });
-  }
+        // Back to top button
+        if (backToTop) {
+          backToTop.classList.toggle("visible", currentScrollY > 400);
+        }
+
+        lastScrollY = currentScrollY;
+        ticking = false;
+      });
+      ticking = true;
+    }
+  });
 
   /* ---------- 4. HAMBURGER MENU ---------- */
   const hamburger = document.querySelector(".hamburger");
@@ -107,12 +107,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  /* ---------- 6. BACK TO TOP ---------- */
-  const backToTop = document.querySelector(".back-to-top");
+  /* ---------- 6. BACK TO TOP CLICK HANDLER ---------- */
   if (backToTop) {
-    window.addEventListener("scroll", () => {
-      backToTop.classList.toggle("visible", window.scrollY > 400);
-    });
     backToTop.addEventListener("click", () => {
       window.scrollTo({ top: 0, behavior: "smooth" });
     });

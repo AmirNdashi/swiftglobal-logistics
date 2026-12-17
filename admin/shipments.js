@@ -10,6 +10,59 @@ import {
   uploadParcelImage, deleteParcelImage,
 } from "./firebase.js";
 
+/* ---------- SEND SHIPMENT NOTIFICATION EMAIL (via EmailJS - Free) ---------- */
+async function sendShipmentNotification(shipment) {
+  const receiverEmail = shipment.receiver?.email?.trim();
+  if (!receiverEmail) {
+    console.warn("[SwiftGlobal] No receiver email provided, skipping notification");
+    return;
+  }
+
+  const trackingNumber = shipment.trackingNumber;
+  const receiverName = shipment.receiver?.name || "Valued Customer";
+  const senderName = shipment.sender?.name || "SwiftGlobal Logistics";
+  const serviceType = shipment.serviceType || "Standard Delivery";
+  const origin = shipment.route?.origin || "—";
+  const destination = shipment.route?.destination || "—";
+  const estDelivery = shipment.estDelivery ? formatDateOnly(shipment.estDelivery) : "—";
+  const packageDesc = shipment.package?.description || "General goods";
+  const packageWeight = shipment.package?.weight ? `${shipment.package.weight} kg` : "—";
+  const packageCount = shipment.package?.count || 1;
+
+  try {
+    // Load EmailJS dynamically
+    const emailjs = await import("https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/emailjs.min.js");
+
+    // Initialize EmailJS for shipment notifications (separate from contact form)
+    const SERVICE_ID = "service_jy8o7hr";
+    const TEMPLATE_ID = "template_iu6q96p";
+    const PUBLIC_KEY = "BPnx4RjEPcyD1BJbM";
+
+    emailjs.default.init(PUBLIC_KEY);
+
+    const templateParams = {
+      to_email: receiverEmail,
+      to_name: receiverName,
+      tracking_number: trackingNumber,
+      sender_name: senderName,
+      service_type: serviceType,
+      origin: origin,
+      destination: destination,
+      est_delivery: estDelivery,
+      package_description: packageDesc,
+      package_weight: packageWeight,
+      package_count: packageCount,
+      tracking_url: `https://www.swiftglobalogistics.com/tracking.html?number=${trackingNumber}`,
+    };
+
+    await emailjs.default.send(SERVICE_ID, TEMPLATE_ID, templateParams);
+    console.log(`[SwiftGlobal] Shipment notification sent to ${receiverEmail}`);
+  } catch (err) {
+    console.error("[SwiftGlobal] Failed to send shipment notification:", err);
+    // Don't throw - email failure shouldn't block shipment creation
+  }
+}
+
 /* ---------- STATUS CONFIG ---------- */
 const SHIP_STATUS = {
   pending:          { label: "Pending",           icon: "fa-clock",                color: "#718096", bg: "rgba(160,174,192,0.15)" },
@@ -314,6 +367,8 @@ async function saveShipment() {
       await updateShipment(editingShipmentId, shipment);
     } else {
       await addShipment(shipment);
+      /* Send notification email to receiver */
+      await sendShipmentNotification(shipment);
     }
 
     closeShipmentModal();
