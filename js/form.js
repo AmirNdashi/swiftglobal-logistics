@@ -4,10 +4,17 @@
 
 /* ---------- EMAILJS CONFIG ---------- */
 const EMAIL_CONFIG = {
+  publicKey:     "dl3dnygkNYm6k3nak",
+  serviceId:     "service_9x77y4c",
+  templateReply: "template_b35wwrd",
+};
+
+/* Legacy EmailJS account — still used for admin contact notifications
+   until a contact template is created in the new SwiftGlobal account */
+const LEGACY_EMAIL_CONFIG = {
   publicKey:       "TtNp08mJHpnvCjPew",
   serviceId:       "service_1a6do58",
   templateContact: "template_kadcmca",
-  templateReply:   "template_gqqo16d",
 };
 
 const ADMIN_EMAILS = ["amiridirisu@gmail.com", "info@swiftglobalogistics.com"];
@@ -259,7 +266,7 @@ async function submitForm() {
     /* STEP 2: Send emails */
     if (typeof emailjs !== "undefined") {
       for (const adminEmail of ADMIN_EMAILS) {
-        await emailjs.send(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.templateContact, {
+        await emailjs.send(LEGACY_EMAIL_CONFIG.serviceId, LEGACY_EMAIL_CONFIG.templateContact, {
           from_name:     fromName,
           from_email:    data.email,
           phone:         data.phone,
@@ -275,7 +282,7 @@ async function submitForm() {
           lead_score:    leadScore.toString(),
           lead_quality:  leadQuality,
           to_email:      adminEmail,
-        });
+        }, { publicKey: LEGACY_EMAIL_CONFIG.publicKey });
       }
       /* STEP 3: Auto-reply to sender */
       await emailjs.send(EMAIL_CONFIG.serviceId, EMAIL_CONFIG.templateReply, {
