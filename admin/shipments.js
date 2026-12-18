@@ -51,6 +51,7 @@ async function sendShipmentNotification(shipment) {
     const templateParams = {
       to_email: receiverEmail,
       to_name: receiverName,
+      sender_email: shipment.sender?.email?.trim() || "",
       tracking_number: trackingNumber,
       sender_name: senderName,
       service_type: serviceType,
