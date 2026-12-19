@@ -13,7 +13,7 @@ const EMAIL_CONFIG = {
    until a contact template is created in the new SwiftGlobal account */
 const LEGACY_EMAIL_CONFIG = {
   publicKey:       "TtNp08mJHpnvCjPew",
-  serviceId:       "service_1a6do58",
+  serviceId:       "service_jasd42a",
   templateContact: "template_kadcmca",
 };
 
