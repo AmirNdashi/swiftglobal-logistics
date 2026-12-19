@@ -42,7 +42,7 @@ async function sendShipmentNotification(shipment) {
     }
 
     // Initialize EmailJS for shipment notifications (separate from contact form)
-    const SERVICE_ID = "service_9x77y4c";
+    const SERVICE_ID = "service_q1971fi";
     const TEMPLATE_ID = "template_9q1prek";
     const PUBLIC_KEY = "dl3dnygkNYm6k3nak";
 

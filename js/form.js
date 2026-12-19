@@ -5,7 +5,7 @@
 /* ---------- EMAILJS CONFIG ---------- */
 const EMAIL_CONFIG = {
   publicKey:     "dl3dnygkNYm6k3nak",
-  serviceId:     "service_9x77y4c",
+  serviceId:     "service_q1971fi",
   templateReply: "template_b35wwrd",
 };
 
